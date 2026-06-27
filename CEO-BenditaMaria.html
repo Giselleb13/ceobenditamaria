@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Bendita Maria">
+<meta name="theme-color" content="#6B1A3A">
+<title>👑 CEO Bendita Maria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --wine:   #6B1A3A;
+  --wine2:  #9B2455;
+  --rose:   #C4547A;
+  --gold:   #B8860B;
+  --goldL:  #D4A843;
+  --cream:  #FDF8F5;
+  --white:  #FFFFFF;
+  --dark:   #1A0A12;
+  --mid:    #7A4A5E;
+  --light:  #F5E8EE;
+  --border: #E8D5E0;
+  --green:  #2D8A5E;
+  --red:    #C44A4A;
+  --text:   #2A1520;
+  --textM:  #7A5060;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);max-width:430px;margin:0 auto;position:relative}
+button{cursor:pointer;font-family:'Inter',sans-serif;border:none;background:none}
+input,textarea,select{font-family:'Inter',sans-serif;color:var(--text)}
+textarea{resize:none}
+
+/* APP SHELL */
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* TOPBAR */
+.topbar{background:var(--wine);padding:48px 20px 14px;flex-shrink:0}
+.topbar-row{display:flex;align-items:center;justify-content:space-between}
+.topbar-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:#fff;font-weight:400;letter-spacing:.02em}
+.topbar-sub{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;letter-spacing:.05em}
+.topbar-badge{background:var(--gold);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.05em}
+
+/* BOTTOM NAV */
+.bottomnav{background:#fff;border-top:1px solid var(--border);display:flex;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;padding:10px 4px 8px;gap:3px}
+.nav-icon{font-size:1.2rem;line-height:1}
+.nav-label{font-size:9px;letter-spacing:.05em;text-transform:uppercase;color:var(--textM);font-weight:400}
+.nav-btn.active .nav-label{color:var(--wine);font-weight:600}
+.nav-dot{width:4px;height:4px;background:var(--rose);border-radius:50%}
+
+/* CARDS */
+.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 8px rgba(107,26,58,.06);margin:0 16px 12px;border:1px solid var(--border)}
+.card-title{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--textM);margin-bottom:12px;font-weight:500}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 16px 12px}
+.stat-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 6px rgba(107,26,58,.06);border:1px solid var(--border)}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:400;color:var(--wine);line-height:1}
+.stat-label{font-size:11px;color:var(--textM);margin-top:3px;line-height:1.3}
+
+/* TAGS */
+.tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;font-weight:500;letter-spacing:.03em}
+.tg{background:rgba(107,26,58,.1);color:var(--wine)}
+.tr{background:rgba(196,84,122,.1);color:var(--rose)}
+.tgo{background:rgba(184,134,11,.12);color:var(--gold)}
+.tgr{background:rgba(45,138,94,.1);color:var(--green)}
+.trd{background:rgba(196,74,74,.1);color:var(--red)}
+.tgy{background:rgba(0,0,0,.06);color:var(--textM)}
+
+/* BTNS */
+.btn{padding:11px 20px;border-radius:10px;font-size:13px;font-weight:500;transition:opacity .15s;display:inline-block}
+.btn:active{opacity:.8}
+.bp{background:var(--wine);color:#fff}
+.bo{background:transparent;border:1.5px solid var(--wine);color:var(--wine)}
+.bg{background:var(--gold);color:#fff}
+.bsm{padding:7px 14px;font-size:12px;border-radius:8px}
+.bfw{width:100%;text-align:center}
+
+/* INPUTS */
+.inp{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff;outline:none;transition:border .2s}
+.inp:focus{border-color:var(--rose)}
+.inp::placeholder{color:rgba(0,0,0,.25)}
+.lbl{font-size:11px;font-weight:500;color:var(--textM);margin-bottom:5px;letter-spacing:.04em;display:block}
+.field{margin-bottom:12px}
+
+/* CHECK */
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.check-row:last-child{border-bottom:none}
+.chkbox{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .2s}
+.chkbox.done{background:var(--green);border-color:var(--green)}
+.chktxt{font-size:13px;line-height:1.4;flex:1}
+.chktxt.done{text-decoration:line-through;color:var(--textM)}
+.chksub{font-size:11px;color:var(--textM);margin-top:2px}
+
+/* PROGRESS */
+.prog{height:5px;background:var(--light);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--rose),var(--wine));border-radius:3px;transition:width .4s}
+
+/* LIST */
+.litem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.litem:last-child{border-bottom:none}
+.lavatar{width:36px;height:36px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ltitle{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsub{font-size:11px;color:var(--textM);margin-top:2px}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:300;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;border-radius:20px 20px 0 0;padding:20px 20px 36px;width:100%;max-width:430px;max-height:88vh;overflow-y:auto}
+.mhandle{width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 16px}
+.mtitle{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--wine);margin-bottom:16px}
+
+/* DASH HERO */
+.dhero{background:linear-gradient(135deg,var(--wine) 0%,var(--wine2) 100%);padding:20px 20px 26px;margin-bottom:-14px}
+.dgreet{font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.dtitle{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:400;line-height:1.2;margin-bottom:14px}
+.dfocus{background:rgba(255,255,255,.12);border-radius:10px;padding:12px 14px}
+.dflbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px}
+.dftxt{font-size:13px;color:#fff;line-height:1.5;font-style:italic}
+
+/* PROMO */
+.prow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.prow:last-child{border-bottom:none}
+.pinit{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--wine),var(--rose));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;flex-shrink:0}
+.pinfo{flex:1;min-width:0}
+.pname{font-size:13px;font-weight:500}
+.pcity{font-size:11px;color:var(--textM)}
+.pnum{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--wine);line-height:1}
+.pnlbl{font-size:10px;color:var(--textM)}
+
+/* FIN */
+.frow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.frow:last-child{border-bottom:none}
+.flbl{font-size:13px;color:var(--textM)}
+.fval{font-size:14px;font-weight:600}
+
+/* MKT */
+.mpost{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer}
+.mptxt{flex:1;font-size:12px;line-height:1.4}
+.mstatus{font-size:10px;font-weight:600}
+
+/* SCROLL X */
+.scrollx{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none}
+.scrollx::-webkit-scrollbar{display:none}
+.wchip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:#fff;color:var(--textM);cursor:pointer;transition:all .15s}
+.wchip.active{background:var(--wine);border-color:var(--wine);color:#fff}
+
+/* AGENDA */
+.aslot{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+.aslot:last-child{border-bottom:none}
+.atime{font-size:10px;color:var(--rose);min-width:42px;padding-top:2px;letter-spacing:.05em;text-transform:uppercase}
+.atitle{font-size:13px;font-weight:500;line-height:1.3}
+.asub{font-size:11px;color:var(--textM);margin-top:2px}
+
+/* TOAST */
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 20px;border-radius:20px;font-size:12px;z-index:500;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+.empty{text-align:center;padding:32px 20px;color:var(--textM);font-size:13px}
+.eico{font-size:2rem;margin-bottom:8px}
+.spacer{height:14px}
+.divr{height:1px;background:var(--border);margin:4px 0}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div id="topbar-area"></div>
+  <div id="screen"></div>
+  <nav class="bottomnav" id="bottomnav"></nav>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const DIAS  = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+const ROTINA = {
+  "Segunda":[
+    {time:"manhã",title:"Financeiro",sub:"Fluxo de caixa e fechamento da semana anterior"},
+    {time:"manhã",title:"Relatório de vendas",sub:"Ler resumo semanal da Maria"},
+    {time:"manhã",title:"Meta + prêmio da semana",sub:"Definir e repassar para Maria comunicar"},
+    {time:"tarde",title:"Planejamento da semana",sub:"Prioridades, inspiração e criatividade"},
+  ],
+  "Terça":[
+    {time:"manhã",title:"Comercial — prospecção",sub:"Contato com novas lojas e vendedores externos"},
+    {time:"tarde",title:"Desenvolvimento de produto",sub:"Fornecedores e formulações"},
+    {time:"tarde",title:"Agência de marketing",sub:"Checar retornos e alinhamentos"},
+  ],
+  "Quarta":[
+    {time:"manhã",title:"Reunião de time",sub:"Quinzenal · 45 min · Resultados e prioridades"},
+    {time:"tarde",title:"Reunião com Maria — site",sub:"Campanhas, capa e atualizações · Quinzenal"},
+    {time:"tarde",title:"Decisões represadas",sub:"Aprovações e pendências da semana"},
+  ],
+  "Quinta":[
+    {time:"manhã",title:"Desenvolvimento de produto",sub:"Fornecedores e formulações"},
+    {time:"tarde",title:"Reunião com Manuela",sub:"Estratégia de marketing e aprovações"},
+    {time:"tarde",title:"Direção criativa",sub:"Conteúdo, embalagem e identidade visual"},
+    {time:"tarde",title:"Placar da meta",sub:"Maria envia — motivar quem está perto"},
+  ],
+  "Sexta":[
+    {time:"manhã",title:"Fechamento da semana",sub:"Pendências e prioridades da próxima semana"},
+    {time:"tarde",title:"Visita às lojas",sub:"Acompanhar promotoras no PDV"},
+    {time:"tarde",title:"Pagar prêmio",sub:"Quem bateu a meta esta semana"},
+  ],
+};
+
+const PROMOTORAS_DEF = [
+  {id:1,nome:"Ana Paula",   cidade:"São Paulo",      vendas:0,meta:50,ativa:true},
+  {id:2,nome:"Beatriz Lima",cidade:"Campinas",       vendas:0,meta:50,ativa:true},
+  {id:3,nome:"Carla Souza", cidade:"Ribeirão Preto", vendas:0,meta:50,ativa:true},
+  {id:4,nome:"Daniela Reis",cidade:"Santos",         vendas:0,meta:50,ativa:true},
+  {id:5,nome:"Elaine Costa",cidade:"Sorocaba",       vendas:0,meta:50,ativa:true},
+  {id:6,nome:"Fernanda Melo",cidade:"Jundiaí",       vendas:0,meta:50,ativa:true},
+  {id:7,nome:"Gisele Nunes",cidade:"Bauru",          vendas:0,meta:50,ativa:true},
+  {id:8,nome:"Helena Alves",cidade:"Piracicaba",     vendas:0,meta:50,ativa:true},
+];
+
+const MKT_DEF = [
+  {id:1,dia:"Segunda",canal:"📸",texto:"Dica de skincare — produto da semana",feito:false},
+  {id:2,dia:"Terça",  canal:"🎬",texto:"Reels bastidor da marca",feito:false},
+  {id:3,dia:"Quarta", canal:"💬",texto:"Mensagem grupo VIP — novidade",feito:false},
+  {id:4,dia:"Quinta", canal:"📸",texto:"Depoimento de cliente",feito:false},
+  {id:5,dia:"Sexta",  canal:"📸",texto:"Conteúdo leve — fim de semana",feito:false},
+];
+
+const PRODUTOS_DEF = [
+  {id:1,nome:"Creme Hidratante FPS 30",status:"ativo",      estoque:120,obs:""},
+  {id:2,nome:"Sérum Vitamina C",        status:"lançamento", estoque:45, obs:"Lançamento próximo mês"},
+  {id:3,nome:"Máscara Capilar",         status:"ativo",      estoque:80, obs:""},
+  {id:4,nome:"Sabonete Esfoliante",     status:"desenvolvimento",estoque:0,obs:"Em formulação"},
+];
+
+const LOJAS_DEF = [
+  {id:1,nome:"Drogaria São Paulo",status:"ativa",       contato:"Ana / 11 99999-0001",follow:""},
+  {id:2,nome:"Farmácia Popular",  status:"prospectando",contato:"Marcos / 11 99999-0002",follow:"Enviar catálogo"},
+  {id:3,nome:"Beleza & Cia",      status:"ativa",       contato:"Paula / 11 99999-0003",follow:""},
+];
+
+// ── STORAGE ───────────────────────────────────────────────────────────────────
+const S = {
+  g:(k,d)=>{ try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},
+  s:(k,v)=>{ try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+const today=()=>new Date().toISOString().slice(0,10);
+
+// ── TOAST ─────────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+const NAV=[
+  {id:'dash',   icon:'🏠',label:'Início'},
+  {id:'equipe', icon:'👩',label:'Equipe'},
+  {id:'fin',    icon:'💰',label:'Financeiro'},
+  {id:'mkt',    icon:'📣',label:'Marketing'},
+  {id:'mais',   icon:'📦',label:'Mais'},
+];
+let currentScreen='dash';
+
+function renderNav(){
+  document.getElementById('bottomnav').innerHTML=NAV.map(n=>`
+    <button class="nav-btn${currentScreen===n.id?' active':''}" onclick="go('${n.id}')">
+      <span class="nav-icon">${n.icon}</span>
+      <span class="nav-label">${n.label}</span>
+      ${currentScreen===n.id?'<div class="nav-dot"></div>':''}
+    </button>
+  `).join('');
+}
+
+function go(id){
+  currentScreen=id;
+  renderNav();
+  renderScreen();
+}
+
+// ── SCREENS ───────────────────────────────────────────────────────────────────
+
+// DASHBOARD
+function screenDash(){
+  const now=new Date();
+  const diaNome=DIAS[now.getDay()];
+  const diaNum=now.getDate();
+  const mes=MESES[now.getMonth()];
+  const rotina=ROTINA[diaNome]||[];
+  const checks=S.g('checks_'+today(),{});
+  const promotoras=S.g('promotoras',PROMOTORAS_DEF);
+  const totalVendas=promotoras.reduce((s,p)=>s+(p.vendas||0),0);
+  const meta=S.g('meta_global',{pecas:50,premio:'R$50'});
+  const fin=S.g('fin_semana',{entrada:0,saida:0});
+  const saldo=(fin.entrada||0)-(fin.saida||0);
+  const done=Object.values(checks).filter(Boolean).length;
+  const total=rotina.length;
+  const pct=total?Math.round(done/total*100):0;
+  const frases=[
+    "Foco no que só você pode fazer.",
+    "Delegar é crescer.",
+    "Marca forte começa com CEO organizada.",
+    "Cada visita ao PDV é uma venda a mais.",
+    "Seu tempo vale mais do que qualquer tarefa operacional.",
+  ];
+  const frase=frases[diaNum%frases.length];
+  const focusVal=S.g('focus_'+today(),'');
+
+  document.getElementById('topbar-area').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="topbar-title">👑 Bendita Maria</div><div class="topbar-sub">Painel da CEO</div></div>
+        <div class="topbar-badge">CEO</div>
+      </div>
+    </div>`;
+
+  document.getElementById('screen').innerHTML=`
+    <div class="dhero">
+      <div class="dgreet">${diaNome} · ${diaNum} de ${mes}</div>
+      <div class="dtitle">Bom dia, CEO ✦</div>
+      <div class="dfocus">
+        <div class="dflbl">Frase do dia</div>
+        <div class="dftxt">"${frase}"</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">${totalVendas}</div>
+        <div class="stat-label">peças vendidas esta semana</div>
+      </div>
+      <div class="stat-card" style="border-top:2px solid var(--gold)">
+        <div class="stat-num" style="color:var(--gold)">${meta.pecas}</div>
+        <div class="stat-label">meta · prêmio ${meta.premio}</div>
+      </div>
+      <div class="stat-card" style="border-top:2px solid var(--green)">
+        <div class="stat-num" style="color:var(--green);font-size:1.35rem">${saldo>=0?'+':''}R$${Math.abs(saldo).toLocaleString('pt-BR')}</div>
+        <div class="stat-label">saldo da semana</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">${promotoras.filter(p=>p.ativa).length}</div>
+        <div class="stat-label">promotoras ativas</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Agenda de hoje — ${diaNome}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:11px;color:var(--textM)">${done}/${total} concluídas</span>
+        <span style="font-size:11px;color:var(--rose);font-weight:500">${pct}%</span>
+      </div>
+      <div class="prog"><div class="prog-f" style="width:${pct}%"></div></div>
+      <div style="margin-top:12px" id="checklist-wrap">
+        ${rotina.length===0?`<div class="empty"><div class="eico">🌿</div>Dia livre — descanse e se inspire</div>`:''}
+        ${rotina.map((item,i)=>`
+          <div class="check-row" onclick="toggleCheck(${i})">
+            <div class="chkbox${checks[i]?' done':''}">${checks[i]?'<span style="font-size:12px;color:#fff">✓</span>':''}</div>
+            <div style="flex:1">
+              <div class="chktxt${checks[i]?' done':''}">${item.title}</div>
+              <div class="chksub">${item.sub} · ${item.time}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Foco e notas do dia</div>
+      <textarea class="inp" rows="4" placeholder="O que precisa sair hoje? Decisões, conversas importantes..." id="focus-area" oninput="saveFocus(this.value)">${focusVal}</textarea>
+    </div>
+    <div style="height:20px"></div>
+  `;
+}
+
+window.toggleCheck=function(i){
+  const diaNome=DIAS[new Date().getDay()];
+  const rotina=ROTINA[diaNome]||[];
+  const checks=S.g('checks_'+today(),{});
+  checks[i]=!checks[i];
+  S.s('checks_'+today(),checks);
+  screenDash();
+};
+
+window.saveFocus=function(v){ S.s('focus_'+today(),v); };
+
+// EQUIPE
+function screenEquipe(){
+  const promotoras=S.g('promotoras',PROMOTORAS_DEF);
+  const meta=S.g('meta_global',{pecas:50,premio:'R$50'});
+  const totalVendas=promotoras.reduce((s,p)=>s+(p.vendas||0),0);
+  const pctGeral=Math.min(100,Math.round(totalVendas/meta.pecas*100));
+
+  document.getElementById('topbar-area').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="topbar-title">Equipe</div><div class="topbar-sub">Promotoras · Vendas · Metas</div></div>
+        <button class="btn bg bsm" onclick="openMetaModal()">Meta da semana</button>
+      </div>
+    </div>`;
+
+  document.getElementById('screen').innerHTML=`
+    <div class="card" style="margin-top:12px;background:var(--wine);border-color:var(--wine)">
+      <div style="font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Meta semanal</div>
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--goldL);line-height:1">${totalVendas}</span>
+        <span style="font-size:13px;color:rgba(255,255,255,.45)">/ ${meta.pecas} peças</span>
+      </div>
+      <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:4px">🏆 Prêmio: ${meta.premio} no sábado</div>
+      <div class="prog" style="background:rgba(255,255,255,.15);margin-top:10px">
+        <div class="prog-f" style="width:${pctGeral}%;background:var(--goldL)"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Vendas do dia — toque para atualizar</div>
+      ${promotoras.map((p,i)=>{
+        const pct=Math.min(100,Math.round((p.vendas/(p.meta||50))*100));
+        const bateu=p.vendas>=(p.meta||50);
+        return `
+          <div class="prow" onclick="openPromoModal(${i})">
+            <div class="pinit">${p.nome.slice(0,2).toUpperCase()}</div>
+            <div class="pinfo">
+              <div class="pname">${p.nome}</div>
+              <div class="pcity">${p.cidade}</div>
+              <div class="prog" style="margin-top:4px;height:3px">
+                <div class="prog-f" style="width:${pct}%;background:${bateu?'var(--green)':'var(--rose)'}"></div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="pnum" style="color:${bateu?'var(--green)':'var(--wine)'}">${p.vendas}</div>
+              <div class="pnlbl">peças</div>
+              ${bateu?'<div style="font-size:10px;color:var(--green)">🏆 bateu!</div>':''}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>
+    <div style="height:20px"></div>
+  `;
+}
+
+window.openPromoModal=function(idx){
+  const promotoras=S.g('promotoras',PROMOTORAS_DEF);
+  const p=promotoras[idx];
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  overlay.innerHTML=`
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="mhandle"></div>
+      <div class="mtitle">${p.nome}</div>
+      <div style="font-size:12px;color:var(--textM);margin-bottom:16px">${p.cidade}</div>
+      <div class="field"><label class="lbl">Vendas do dia (peças)</label>
+        <input class="inp" type="number" min="0" id="mv" value="${p.vendas||0}"></div>
+      <div class="field"><label class="lbl">Meta semanal</label>
+        <input class="inp" type="number" min="1" id="mm" value="${p.meta||50}"></div>
+      <button class="btn bp bfw" onclick="salvarPromo(${idx})">Salvar</button>
+    </div>`;
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+};
+
+window.salvarPromo=function(idx){
+  const promotoras=S.g('promotoras',PROMOTORAS_DEF);
+  promotoras[idx].vendas=parseInt(document.getElementById('mv').value)||0;
+  promotoras[idx].meta=parseInt(document.getElementById('mm').value)||50;
+  S.s('promotoras',promotoras);
+  document.querySelector('.overlay').remove();
+  toast('Atualizado!');
+  screenEquipe();
+};
+
+window.openMetaModal=function(){
+  const meta=S.g('meta_global',{pecas:50,premio:'R$50'});
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  overlay.innerHTML=`
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="mhandle"></div>
+      <div class="mtitle">Meta da semana</div>
+      <div class="field"><label class="lbl">Meta em peças (para todas)</label>
+        <input class="inp" type="number" id="gmp" placeholder="${meta.pecas}"></div>
+      <div class="field"><label class="lbl">Prêmio (ex: R$50)</label>
+        <input class="inp" id="gmr" placeholder="${meta.premio}"></div>
+      <button class="btn bp bfw" onclick="salvarMetaGlobal()">Salvar meta da semana</button>
+    </div>`;
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+};
+
+window.salvarMetaGlobal=function(){
+  const meta=S.g('meta_global',{pecas:50,premio:'R$50'});
+  const p=parseInt(document.getElementById('gmp').value)||meta.pecas;
+  const r=document.getElementById('gmr').value||meta.premio;
+  S.s('meta_global',{pecas:p,premio:r});
+  const promotoras=S.g('promotoras',PROMOTORAS_DEF);
+  promotoras.forEach(pr=>pr.meta=p);
+  S.s('promotoras',promotoras);
+  document.querySelector('.overlay').remove();
+  toast('Meta salva!');
+  screenEquipe();
+};
+
+// FINANCEIRO
+function screenFin(){
+  const fin=S.g('fin_semana',{entrada:0,saida:0,obs:''});
+  const lancs=S.g('lancamentos',[]);
+  const saldo=(fin.entrada||0)-(fin.saida||0);
+
+  document.getElementById('topbar-area').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="topbar-title">Financeiro</div><div class="topbar-sub">Semana atual</div></div>
+        <button class="btn bg bsm" onclick="openLancModal()">+ Lançar</button>
+      </div>
+    </div>`;
+
+  document.getElementById('screen').innerHTML=`
+    <div style="margin:12px 16px 0">
+      <div style="background:linear-gradient(135deg,var(--wine),var(--wine2));border-radius:14px;padding:18px 20px">
+        <div style="font-size:10px;color:rgba(255,255,255,.45);letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px">Saldo da semana</div>
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;color:${saldo>=0?'var(--goldL)':'#FF8080'};line-height:1">
+          ${saldo>=0?'+':''}R$${Math.abs(saldo).toLocaleString('pt-BR',{minimumFractionDigits:2})}
+        </div>
+      </div>
+    </div>
+    <div class="stat-grid" style="margin-top:10px">
+      <div class="stat-card" style="border-top:2px solid var(--green)">
+        <div class="stat-num" style="color:var(--green);font-size:1.3rem">R$${(fin.entrada||0).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+        <div class="stat-label">Entradas</div>
+      </div>
+      <div class="stat-card" style="border-top:2px solid var(--red)">
+        <div class="stat-num" style="color:var(--red);font-size:1.3rem">R$${(fin.saida||0).toLocaleString('pt-BR',{minimumFractionDigits:2})}</div>
+        <div class="stat-label">Saídas</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Lançamentos</div>
+      ${lancs.length===0?`<div class="empty"><div class="eico">💸</div>Nenhum lançamento ainda</div>`:''}
+      ${lancs.slice(0,20).map(l=>`
+        <div class="frow">
+          <div><div class="flbl">${l.descricao}</div><div style="font-size:10px;color:var(--textM)">${l.data}</div></div>
+          <div class="fval" style="color:${l.tipo==='entrada'?'var(--green)':'var(--red)'}">
+            ${l.tipo==='entrada'?'+':'-'}R$${l.valor.toLocaleString('pt-BR',{minimumFractionDigits:2})}
+          </div>
+        </div>`).join('')}
+    </div>
+    <div class="card">
+      <div class="card-title">Observações</div>
+      <textarea class="inp" rows="3" placeholder="Pagamentos pendentes, notas..." id="fin-obs" oninput="saveFinObs(this.value)">${fin.obs||''}</textarea>
+    </div>
+    <div style="height:20px"></div>
+  `;
+}
+
+window.saveFinObs=function(v){
+  const fin=S.g('fin_semana',{entrada:0,saida:0,obs:''});
+  fin.obs=v; S.s('fin_semana',fin);
+};
+
+window.openLancModal=function(){
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  overlay.innerHTML=`
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="mhandle"></div>
+      <div class="mtitle">Novo lançamento</div>
+      <div class="field"><label class="lbl">Tipo</label>
+        <div style="display:flex;gap:8px">
+          <button id="bt-e" class="btn bp bsm" style="flex:1" onclick="setTipo('entrada')">Entrada</button>
+          <button id="bt-s" class="btn bo bsm" style="flex:1" onclick="setTipo('saida')">Saída</button>
+        </div>
+      </div>
+      <div class="field"><label class="lbl">Descrição</label>
+        <input class="inp" id="ldesc" placeholder="Ex: Pagamento Ana Paula"></div>
+      <div class="field"><label class="lbl">Valor (R$)</label>
+        <input class="inp" type="number" id="lval" placeholder="0,00"></div>
+      <button class="btn bp bfw" onclick="addLanc()">Adicionar</button>
+    </div>`;
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+  window._lancTipo='entrada';
+};
+
+window.setTipo=function(t){
+  window._lancTipo=t;
+  document.getElementById('bt-e').className='btn bsm '+(t==='entrada'?'bp':'bo');
+  document.getElementById('bt-s').className='btn bsm '+(t==='saida'?'bp':'bo');
+};
+
+window.addLanc=function(){
+  const desc=document.getElementById('ldesc').value;
+  const val=parseFloat(document.getElementById('lval').value)||0;
+  if(!desc||!val)return;
+  const tipo=window._lancTipo||'entrada';
+  const lancs=S.g('lancamentos',[]);
+  lancs.unshift({id:Date.now(),tipo,descricao:desc,valor:val,data:today()});
+  S.s('lancamentos',lancs);
+  const fin=S.g('fin_semana',{entrada:0,saida:0,obs:''});
+  if(tipo==='entrada') fin.entrada=(fin.entrada||0)+val;
+  else fin.saida=(fin.saida||0)+val;
+  S.s('fin_semana',fin);
+  document.querySelector('.overlay').remove();
+  toast('Lançamento adicionado!');
+  screenFin();
+};
+
+// MARKETING
+let _mktDia=DIAS[new Date().getDay()]||'Segunda';
+const DIAS_SEMANA=['Segunda','Terça','Quarta','Quinta','Sexta'];
+
+function screenMkt(){
+  const posts=S.g('mkt_posts',MKT_DEF);
+  const postsHoje=posts.filter(p=>p.dia===_mktDia);
+
+  document.getElementById('topbar-area').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="topbar-title">Marketing</div><div class="topbar-sub">Calendário de conteúdo</div></div>
+        <button class="btn bg bsm" onclick="openPostModal()">+ Post</button>
+      </div>
+    </div>`;
+
+  document.getElementById('screen').innerHTML=`
+    <div class="scrollx">
+      ${DIAS_SEMANA.map(d=>`<button class="wchip${_mktDia===d?' active':''}" onclick="setMktDia('${d}')">${d}</button>`).join('')}
+    </div>
+    <div style="padding:8px 16px 0">
+      ${postsHoje.length===0?`<div class="empty" style="margin-top:24px"><div class="eico">📅</div>Nenhum post para ${_mktDia}</div>`:''}
+      ${postsHoje.map(p=>`
+        <div class="mpost" onclick="togglePost(${p.id})">
+          <span style="font-size:1.1rem">${p.canal}</span>
+          <span class="mptxt" style="${p.feito?'text-decoration:line-through;color:var(--textM)':''}">${p.texto}</span>
+          <span class="mstatus" style="color:${p.feito?'var(--green)':'var(--gold)'}">${p.feito?'✓ feito':'pendente'}</span>
+        </div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:8px">
+      <div class="card-title">Progresso da semana</div>
+      ${DIAS_SEMANA.map(d=>{
+        const all=posts.filter(p=>p.dia===d);
+        const done=all.filter(p=>p.feito).length;
+        const pct=all.length?Math.round(done/all.length*100):0;
+        return `<div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+            <span>${d}</span><span style="color:var(--textM)">${done}/${all.length}</span>
+          </div>
+          <div class="prog"><div class="prog-f" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div style="height:20px"></div>
+  `;
+}
+
+window.setMktDia=function(d){ _mktDia=d; screenMkt(); };
+
+window.togglePost=function(id){
+  const posts=S.g('mkt_posts',MKT_DEF);
+  const i=posts.findIndex(p=>p.id===id);
+  if(i>=0){ posts[i].feito=!posts[i].feito; S.s('mkt_posts',posts); }
+  screenMkt();
+};
+
+window.openPostModal=function(){
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  overlay.innerHTML=`
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="mhandle"></div>
+      <div class="mtitle">Novo post</div>
+      <div class="field"><label class="lbl">Dia</label>
+        <select class="inp" id="pdia">
+          ${DIAS_SEMANA.map(d=>`<option${d===_mktDia?' selected':''}>${d}</option>`).join('')}
+        </select></div>
+      <div class="field"><label class="lbl">Canal</label>
+        <div style="display:flex;gap:8px">
+          ${['📸','🎬','💬','📧'].map(c=>`<button class="btn bsm bo" onclick="selCanal('${c}',this)">${c}</button>`).join('')}
+        </div></div>
+      <div class="field"><label class="lbl">Descrição</label>
+        <textarea class="inp" rows="3" id="ptxt" placeholder="O que vai ser postado..."></textarea></div>
+      <button class="btn bp bfw" onclick="addPost()">Adicionar</button>
+    </div>`;
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+  window._postCanal='📸';
+};
+
+window.selCanal=function(c,btn){
+  window._postCanal=c;
+  document.querySelectorAll('.overlay .btn').forEach(b=>{ if(['📸','🎬','💬','📧'].includes(b.textContent)){b.className='btn bsm bo';} });
+  btn.className='btn bsm bp';
+};
+
+window.addPost=function(){
+  const txt=document.getElementById('ptxt').value;
+  if(!txt)return;
+  const posts=S.g('mkt_posts',MKT_DEF);
+  posts.push({id:Date.now(),dia:document.getElementById('pdia').value,canal:window._postCanal||'📸',texto:txt,feito:false});
+  S.s('mkt_posts',posts);
+  document.querySelector('.overlay').remove();
+  toast('Post adicionado!');
+  screenMkt();
+};
+
+// MAIS (Produtos + Lojas)
+let _maisAba='produtos';
+
+function screenMais(){
+  const produtos=S.g('produtos',PRODUTOS_DEF);
+  const lojas=S.g('lojas',LOJAS_DEF);
+  const sprod={ativo:'tgr',lançamento:'tgo',desenvolvimento:'tr',inativo:'tgy'};
+  const sloja={ativa:'tgr',prospectando:'tgo',inativa:'tgy'};
+
+  document.getElementById('topbar-area').innerHTML=`
+    <div class="topbar">
+      <div class="topbar-row">
+        <div><div class="topbar-title">Produtos & Comercial</div><div class="topbar-sub">Linha e pipeline</div></div>
+        <button class="btn bg bsm" onclick="openMaisModal()">+ Novo</button>
+      </div>
+    </div>`;
+
+  document.getElementById('screen').innerHTML=`
+    <div style="display:flex;gap:8px;padding:12px 16px 0">
+      <button class="btn bsm ${_maisAba==='produtos'?'bp':'bo'}" style="flex:1" onclick="setMaisAba('produtos')">💄 Produtos</button>
+      <button class="btn bsm ${_maisAba==='lojas'?'bp':'bo'}" style="flex:1" onclick="setMaisAba('lojas')">🏪 Lojas</button>
+    </div>
+
+    ${_maisAba==='produtos'?`
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">Linha de produtos</div>
+      ${produtos.map(p=>`
+        <div class="litem">
+          <div class="lavatar">💄</div>
+          <div style="flex:1;min-width:0">
+            <div class="ltitle">${p.nome}</div>
+            <div class="lsub">${p.obs||'Estoque: '+p.estoque+' un.'}</div>
+          </div>
+          <span class="tag ${sprod[p.status]||'tgy'}">${p.status}</span>
+        </div>`).join('')}
+    </div>`:`
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">Pipeline comercial</div>
+      ${lojas.map(l=>`
+        <div class="litem">
+          <div class="lavatar">🏪</div>
+          <div style="flex:1;min-width:0">
+            <div class="ltitle">${l.nome}</div>
+            <div class="lsub">${l.contato}</div>
+            ${l.follow?`<div style="font-size:11px;color:var(--rose);margin-top:2px">▸ ${l.follow}</div>`:''}
+          </div>
+          <span class="tag ${sloja[l.status]||'tgy'}">${l.status}</span>
+        </div>`).join('')}
+    </div>`}
+    <div style="height:20px"></div>
+  `;
+}
+
+window.setMaisAba=function(a){ _maisAba=a; screenMais(); };
+
+window.openMaisModal=function(){
+  const overlay=document.createElement('div');
+  overlay.className='overlay';
+  if(_maisAba==='produtos'){
+    overlay.innerHTML=`
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="mhandle"></div>
+        <div class="mtitle">Novo produto</div>
+        <div class="field"><label class="lbl">Nome</label><input class="inp" id="pnome" placeholder="Nome do produto"></div>
+        <div class="field"><label class="lbl">Status</label>
+          <select class="inp" id="pst"><option value="ativo">Ativo</option><option value="lançamento">Lançamento</option><option value="desenvolvimento">Em desenvolvimento</option><option value="inativo">Inativo</option></select></div>
+        <div class="field"><label class="lbl">Estoque (un.)</label><input class="inp" type="number" id="pest" placeholder="0"></div>
+        <div class="field"><label class="lbl">Observações</label><input class="inp" id="pobs" placeholder="Notas..."></div>
+        <button class="btn bp bfw" onclick="addProduto()">Adicionar produto</button>
+      </div>`;
+  } else {
+    overlay.innerHTML=`
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="mhandle"></div>
+        <div class="mtitle">Nova loja</div>
+        <div class="field"><label class="lbl">Nome da loja</label><input class="inp" id="lnome" placeholder="Ex: Drogaria São Paulo"></div>
+        <div class="field"><label class="lbl">Status</label>
+          <select class="inp" id="lst"><option value="ativa">Ativa</option><option value="prospectando">Prospectando</option><option value="inativa">Inativa</option></select></div>
+        <div class="field"><label class="lbl">Contato</label><input class="inp" id="lcont" placeholder="Nome / telefone"></div>
+        <div class="field"><label class="lbl">Follow-up</label><input class="inp" id="lfw" placeholder="Próxima ação..."></div>
+        <button class="btn bp bfw" onclick="addLoja()">Adicionar loja</button>
+      </div>`;
+  }
+  overlay.onclick=()=>overlay.remove();
+  document.body.appendChild(overlay);
+};
+
+window.addProduto=function(){
+  const nome=document.getElementById('pnome').value;
+  if(!nome)return;
+  const produtos=S.g('produtos',PRODUTOS_DEF);
+  produtos.push({id:Date.now(),nome,status:document.getElementById('pst').value,estoque:parseInt(document.getElementById('pest').value)||0,obs:document.getElementById('pobs').value});
+  S.s('produtos',produtos);
+  document.querySelector('.overlay').remove();
+  toast('Produto adicionado!');
+  screenMais();
+};
+
+window.addLoja=function(){
+  const nome=document.getElementById('lnome').value;
+  if(!nome)return;
+  const lojas=S.g('lojas',LOJAS_DEF);
+  lojas.push({id:Date.now(),nome,status:document.getElementById('lst').value,contato:document.getElementById('lcont').value,follow:document.getElementById('lfw').value});
+  S.s('lojas',lojas);
+  document.querySelector('.overlay').remove();
+  toast('Loja adicionada!');
+  screenMais();
+};
+
+// ── ROUTER ────────────────────────────────────────────────────────────────────
+function renderScreen(){
+  ({dash:screenDash,equipe:screenEquipe,fin:screenFin,mkt:screenMkt,mais:screenMais})[currentScreen]();
+  document.getElementById('screen').scrollTop=0;
+}
+
+renderNav();
+renderScreen();
+</script>
+</body>
+</html>
